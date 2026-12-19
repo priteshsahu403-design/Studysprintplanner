@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<title>StudySprint – Smart Study Planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f5f6ff;--card:#fff;--tx:#1d2140;--mu:#69708f;--ac:#5b5bf0;--ac2:#14b8a6;--bd:#e4e7f5;--warn:#f59e0b;--bad:#ef4444;--ok:#10b981}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1224;--card:#181c36;--tx:#eceffd;--mu:#9aa2c8;--bd:#2a3057}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;padding:calc(22px + env(safe-area-inset-top,0px)) 16px 64px}
+header h1{margin:0;font-size:28px}header p{margin:4px 0 0;opacity:.92}
+.wrap{max-width:980px;margin:0 auto}main.wrap{padding:0 14px calc(40px + env(safe-area-inset-bottom,0px));margin-top:-44px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 6px 20px rgba(40,50,110,.08)}
+h2{margin:0 0 10px;font-size:18px}h3{margin:14px 0 6px;font-size:14px;color:var(--mu)}
+.stats,.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px}.stats .card,.g2 .card{margin:0}
+.big{font-size:30px;font-weight:800;line-height:1.1}.mu{color:var(--mu);font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input,select,button{font:inherit;min-height:44px;border-radius:10px;border:1px solid var(--bd);padding:8px 12px;background:var(--bg);color:var(--tx);max-width:100%}
+input,select{width:100%}input:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 45%,transparent);border-color:var(--ac)}
+button{cursor:pointer;font-weight:600}.b{background:var(--ac);color:#fff;border:0}.s{background:var(--card)}.d{color:var(--bad)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.inl{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.inl label{flex:1;min-width:160px;margin:0}
+.err{color:var(--bad);font-size:13px;min-height:18px;display:block}
+.al{padding:10px 12px;border-radius:10px;margin:6px 0;border-left:5px solid var(--ac);background:var(--bg);font-weight:500}.al.warn{border-color:var(--warn)}.al.ok{border-color:var(--ok)}
+.bar{height:16px;border-radius:99px;background:var(--bd);overflow:hidden;margin-top:12px}.bar>div{height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:99px;transition:width .4s}
+.tabs{display:flex;gap:8px;margin-bottom:8px}.tabs .on{background:var(--ac);color:#fff;border:0}
+.br{display:grid;grid-template-columns:minmax(70px,28%) 1fr auto;gap:8px;align-items:center;margin:8px 0;font-size:14px}.bt{height:14px;background:var(--bd);border-radius:99px;overflow:hidden}.bf{height:100%;background:linear-gradient(90deg,var(--ac2),var(--ac));border-radius:99px}
+.cols{display:flex;gap:6px;height:140px}.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:11px;min-width:0}.cb{width:100%;background:linear-gradient(180deg,var(--ac2),var(--ac));border-radius:6px 6px 0 0;min-height:2px}.col span{color:var(--mu)}
+.it{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--bd);flex-wrap:wrap}.it .ac{display:flex;gap:8px}.it button{min-height:40px;padding:4px 12px}.st{color:var(--warn);letter-spacing:1px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1d2140;color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:9;max-width:92%}
+.big2{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums}
+header .wrap{position:relative}#th{position:absolute;right:0;top:0;display:flex}#th button{min-height:36px;padding:4px 10px;font-size:13px;border-radius:0;box-shadow:none}#th button:first-child{border-radius:10px 0 0 10px}#th button:last-child{border-radius:0 10px 10px 0}#th .on{background:var(--ac);color:#fff}[data-theme=light] #th .on{background:#2b1d16;color:#ffb703}[data-theme=dark] #th .on{background:var(--ac);color:#021018}@media(max-width:520px){#th{position:static;margin-bottom:10px}}
+:root[data-theme=light]{--bg:#f6ecd2;--card:#fffaf0;--tx:#2b1d16;--mu:#7a6552;--ac:#ff6b35;--ac2:#1b9aaa;--bd:#2b1d16;--warn:#f4b400;--bad:#e63946;--ok:#2a9d8f}
+[data-theme=light] body{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:500;background-color:#f6ecd2;background-image:radial-gradient(rgba(43,29,22,.13) 1.3px,transparent 1.5px);background-size:18px 18px;background-attachment:fixed}
+[data-theme=light] h1,[data-theme=light] h2,[data-theme=light] .big,[data-theme=light] .big2{font-family:'Bungee',sans-serif;font-weight:400}
+[data-theme=light] h1{text-shadow:3px 3px 0 #2b1d16}[data-theme=light] h2{font-size:17px}[data-theme=light] .big{color:var(--ac);text-shadow:2px 2px 0 #2b1d16}
+[data-theme=light] header{background:#ff6b35;color:#fff;border-bottom:4px solid #2b1d16;box-shadow:0 8px 0 #f4b400,0 16px 0 #2a9d8f}
+[data-theme=light] .card{border:3px solid #2b1d16;border-radius:14px;box-shadow:5px 5px 0 #2b1d16}
+[data-theme=light] input,[data-theme=light] select,[data-theme=light] button{border:2px solid #2b1d16;border-radius:10px}
+[data-theme=light] input,[data-theme=light] select{background:#fffdf5}
+[data-theme=light] button{box-shadow:3px 3px 0 #2b1d16;transition:.1s}[data-theme=light] button:active{transform:translate(3px,3px);box-shadow:none}
+[data-theme=light] .b{background:var(--ac);color:#fff;border:3px solid #2b1d16;text-shadow:1px 1px 0 rgba(43,29,22,.5)}[data-theme=light] .s{background:#fffaf0;color:#2b1d16}[data-theme=light] .d{color:var(--bad)}
+[data-theme=light] .tabs .on{background:var(--ac);color:#fff;border:3px solid #2b1d16}
+[data-theme=light] .al{background:#fffdf5;border:2px solid #2b1d16;border-left-width:8px}[data-theme=light] .al.warn{border-left-color:#f4b400}[data-theme=light] .al.ok{border-left-color:#2a9d8f}
+[data-theme=light] .bar,[data-theme=light] .bt{background:#e6d6b0;border:2px solid #2b1d16}[data-theme=light] .bar{height:20px;border-width:3px}
+[data-theme=light] .bar>div,[data-theme=light] .bf{background:repeating-linear-gradient(45deg,#ff6b35 0 8px,#f4b400 8px 16px);border-radius:0}
+[data-theme=light] .cb{background:#1b9aaa;border:2px solid #2b1d16;border-bottom:0}
+[data-theme=light] .it{border-top:2px dashed #2b1d16}
+[data-theme=light] #toast{background:#2b1d16;color:#ffb703;border:3px solid #ffb703;box-shadow:4px 4px 0 var(--ac)}
+:root[data-theme=dark]{--bg:#05070f;--card:#0b1122;--tx:#d6f6ff;--mu:#7f93b8;--ac:#00f0ff;--ac2:#ff2bd6;--bd:#16305a;--warn:#ffd32a;--bad:#ff3860;--ok:#00ff9c}
+[data-theme=dark] body{font-family:'Rajdhani',system-ui,sans-serif;font-size:17px;background-color:#05070f;background-image:linear-gradient(rgba(0,240,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.05) 1px,transparent 1px),radial-gradient(800px 500px at 90% -10%,rgba(255,43,214,.18),transparent);background-size:40px 40px,40px 40px,auto;background-attachment:fixed}
+[data-theme=dark] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);opacity:.35}
+[data-theme=dark] h1,[data-theme=dark] h2,[data-theme=dark] .big,[data-theme=dark] .big2{font-family:'Orbitron',sans-serif;text-transform:uppercase;letter-spacing:1.5px}
+[data-theme=dark] h1{font-size:24px;text-shadow:0 0 16px var(--ac)}[data-theme=dark] h2{font-size:13px;color:var(--ac)}[data-theme=dark] .big,[data-theme=dark] .big2{color:var(--ac);text-shadow:0 0 14px rgba(0,240,255,.6)}
+[data-theme=dark] header{background:linear-gradient(120deg,#08122e,#2a0a40);border-bottom:1px solid var(--ac);box-shadow:0 0 28px rgba(0,240,255,.3)}
+[data-theme=dark] .card{position:relative;background:linear-gradient(160deg,rgba(13,20,40,.94),rgba(8,12,26,.94));border:1px solid rgba(0,240,255,.22);border-radius:10px;box-shadow:0 0 18px rgba(0,240,255,.08)}
+[data-theme=dark] .card::before,[data-theme=dark] .card::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none}
+[data-theme=dark] .card::before{top:-1px;left:-1px;border-top:2px solid var(--ac);border-left:2px solid var(--ac);border-radius:10px 0 0 0}
+[data-theme=dark] .card::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--ac2);border-right:2px solid var(--ac2);border-radius:0 0 10px 0}
+[data-theme=dark] input,[data-theme=dark] select{background:#070c1a;color:var(--ac);border-radius:8px}[data-theme=dark] option{background:#070c1a;color:var(--tx)}
+[data-theme=dark] button{border-radius:8px;font-family:'Orbitron',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+[data-theme=dark] .b{background:rgba(0,240,255,.08);border:1px solid var(--ac);color:var(--ac);box-shadow:0 0 12px rgba(0,240,255,.3)}[data-theme=dark] .b:hover{background:var(--ac);color:#021018}
+[data-theme=dark] .s{background:transparent;color:var(--mu)}[data-theme=dark] .s:hover{border-color:var(--ac);color:var(--ac)}[data-theme=dark] .d{color:var(--bad)}
+[data-theme=dark] .tabs .on{background:var(--ac);color:#021018}
+[data-theme=dark] .al{background:#070c1a;box-shadow:0 0 10px rgba(0,240,255,.1)}
+[data-theme=dark] .bar,[data-theme=dark] .bt{background:#0d1a33}[data-theme=dark] .bar>div,[data-theme=dark] .bf,[data-theme=dark] .cb{background:linear-gradient(90deg,var(--ac),var(--ac2));box-shadow:0 0 10px var(--ac)}
+[data-theme=dark] .cb{background:linear-gradient(180deg,var(--ac),var(--ac2))}
+[data-theme=dark] #toast{background:#050812;border:1px solid var(--ac);color:var(--ac);box-shadow:0 0 20px rgba(0,240,255,.5)}
+
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.chip{min-height:34px;padding:2px 12px;font-size:13px;border-radius:99px}#form .chip.on{background:var(--ac);color:#fff}[data-theme=dark] #form .chip.on{color:#021018}
+.al{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.al button{min-height:34px;padding:2px 12px;font-size:13px}
+#fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;font-size:28px;padding:0;z-index:8;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.pop{color:var(--ok)!important;font-weight:700;animation:pop .7s}@keyframes pop{40%{transform:scale(1.08)}}.tip{padding:8px 0;border-top:1px dashed var(--bd)}.tip:first-child{border:0}
+
+.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.sc{border:1px solid var(--bd);border-radius:12px;padding:10px;background:var(--bg)}.sc .bar{height:10px!important;margin:8px 0}.tag{font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--warn);margin-left:4px}
+.hmap{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}.hc{aspect-ratio:1;border:1px solid var(--bd);border-radius:4px}
+.bdg{padding:6px 12px;border:1px solid var(--bd);border-radius:99px;font-size:13px;font-weight:600}.bdg.off{opacity:.35;filter:grayscale(1)}
+#tL .chip.on{background:var(--ac);color:#fff}[data-theme=dark] #tL .chip.on{color:#021018}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@500;700&family=Orbitron:wght@600;800&family=Rajdhani:wght@500;700&display=swap"><script>try{document.documentElement.dataset.theme=localStorage.getItem('studysprint.theme')||'dark'}catch(e){}</script></head><body>
+<header><div class="wrap"><div id="th" role="group" aria-label="Theme"><button class="s" data-t="dark">🌌 Cyber · Dark</button><button class="s" data-t="light">📼 Retro · Light</button></div><h1>📚 StudySprint</h1><p>Smart Study Planner: log sessions, spot weak subjects, hit your weekly goal.</p></div></header>
+<main class="wrap">
+<section class="card" id="wel" style="display:none"><h2>👋 Welcome to StudySprint</h2><p>Log your first session to unlock alerts and charts, or explore with fictional sample data.</p><div class="inl"><button class="b" id="wA">Add my first session</button><button class="s" id="wS">Try sample data</button></div></section>
+<section class="card" aria-live="polite"><h2>🔔 Smart alerts</h2><div id="al"></div></section>
+<section class="stats">
+<div class="card"><div class="mu">Hours studied (last 7 days)</div><div class="big" id="sH">0</div></div>
+<div class="card"><div class="mu">Weakest subject</div><div class="big" id="sW" style="font-size:22px">–</div><div class="mu" id="sWd"></div></div>
+<div class="card"><div class="mu">Study streak</div><div class="big" id="sS">0</div><div class="mu">days in a row</div></div>
+<div class="card"><div class="mu">Sessions logged</div><div class="big" id="sN">0</div><div class="mu" id="sA"></div></div>
+</section>
+<section class="card"><h2>🧭 Study coach</h2><div id="co"></div><p class="mu" style="margin:8px 0 0">Rule-based tips from your own data (no AI model).</p></section>
+<section class="card"><h2>🏅 Achievements</h2><div id="ac" class="chips"></div></section>
+<section class="card"><h2>🎯 Weekly goal</h2>
+<form id="gf" class="inl" novalidate><label for="gIn">Study hours per week<input id="gIn" type="number" step="0.5" min="0.5" max="168" inputmode="decimal"></label><button class="b">Set goal</button></form><div class="chips" id="gC"><button type="button" class="s chip" data-g="5">5 h</button><button type="button" class="s chip" data-g="10">10 h</button><button type="button" class="s chip" data-g="15">15 h</button><button type="button" class="s chip" data-g="20">20 h</button></div><span id="eG" class="err"></span>
+<div class="bar" role="progressbar" aria-label="Weekly progress" id="pbar"><div id="pf" style="width:0"></div></div><p id="pt" class="mu" style="margin:8px 0 0"></p></section>
+<section class="card"><h2>📊 Study time per subject</h2>
+<div class="tabs"><button id="tAll" class="on">All time</button><button id="t7" class="s">Last 7 days</button></div><div id="ch"></div>
+<h3>Minutes per day, last 7 days</h3><div id="dc" class="cols"></div><h3>Activity, last 28 days</h3><div id="hm" class="hmap"></div></section>
+<section class="card"><h2>🧩 Subject overview</h2><div id="so" class="subs"></div></section>
+<section class="card"><h2 id="fT">➕ Add study session</h2>
+<form id="form" novalidate><div class="row">
+<div><label for="dDate">Date</label><input id="dDate" type="date"><span class="err" id="eDate"></span></div>
+<div><label for="dSub">Subject</label><input id="dSub" list="sl" maxlength="40" placeholder="e.g. Maths" autocomplete="off"><datalist id="sl"></datalist><div class="chips" id="subC"></div><span class="err" id="eSub"></span></div>
+<div><label for="dMin">Minutes studied</label><input id="dMin" type="number" min="1" max="1440" step="1" inputmode="numeric" placeholder="45"><div class="chips"><button type="button" class="s chip" data-m="15">15 min</button><button type="button" class="s chip" data-m="25">25 min</button><button type="button" class="s chip" data-m="30">30 min</button><button type="button" class="s chip" data-m="45">45 min</button><button type="button" class="s chip" data-m="60">60 min</button></div><span class="err" id="eMin"></span></div>
+<div><label for="dConf">Confidence (1 to 5)</label><select id="dConf"><option value="">Select…</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select><div class="chips" id="cfC"><button type="button" class="s chip" data-c="1" aria-label="Confidence 1">1 ★</button><button type="button" class="s chip" data-c="2" aria-label="Confidence 2">2 ★</button><button type="button" class="s chip" data-c="3" aria-label="Confidence 3">3 ★</button><button type="button" class="s chip" data-c="4" aria-label="Confidence 4">4 ★</button><button type="button" class="s chip" data-c="5" aria-label="Confidence 5">5 ★</button></div><span class="err" id="eConf"></span></div>
+</div><label for="dTop">Topic / notes (optional)</label><input id="dTop" maxlength="80" placeholder="e.g. Algebra">
+<div class="inl" style="margin-top:12px"><button class="b" id="sv">Add session</button><button type="button" class="s" id="cn" style="display:none">Cancel edit</button></div></form></section>
+<section class="card"><h2>🗂️ History</h2>
+<div class="row"><div><label for="fSub">Subject</label><select id="fSub"></select></div><div><label for="fFrom">From</label><input id="fFrom" type="date"></div><div><label for="fTo">To</label><input id="fTo" type="date"></div><div><label for="fSort">Sort by</label><select id="fSort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="min">Most minutes</option><option value="conf">Lowest confidence</option></select></div><div><label for="fQ">Search</label><input id="fQ" type="search" placeholder="Subject or topic"></div></div>
+<div class="inl" style="margin-top:10px"><span class="mu" id="fc" style="flex:1"></span><button class="s" id="fx">Clear filters</button></div><div id="list"></div></section>
+<section class="g2">
+<div class="card"><h2>📅 Exam countdown</h2><label for="exIn">Exam date</label><input id="exIn" type="date"><p class="big" id="exT" style="margin:10px 0 0;font-size:24px"></p></div>
+<div class="card"><h2>⏱️ Focus timer</h2><div class="chips" id="tL"><button type="button" class="s chip" data-l="15">15 min</button><button type="button" class="s chip on" data-l="25">25 min</button><button type="button" class="s chip" data-l="45">45 min</button></div><input id="tSub" list="sl" maxlength="40" placeholder="Subject for this session (optional)" style="margin-top:8px"><div class="big2" id="tm">25:00</div><div class="inl" style="margin-top:8px"><button class="b" id="tS">Start</button><button class="s" id="tR">Reset</button></div><p class="mu" id="tN" style="margin:8px 0 0">25 minutes of focus, then log it.</p></div>
+</section>
+<section class="card"><h2>🧪 Data tools</h2><p class="mu">All data stays in this browser. Sample data is fictional. Shortcuts: <b>N</b> = new session, <b>/</b> = search.</p><div class="inl"><button class="s" id="smp">Load sample data</button><button class="s" id="csv">Export CSV</button><button class="s" id="bk">Backup (JSON)</button><button class="s" id="rb">Restore backup</button><input type="file" id="rs" accept=".json,application/json" hidden><button class="s d" id="clr">Clear all data</button></div></section>
+</main><button id="fab" class="b" aria-label="Log a study session" title="Log a session">＋</button><div id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id),K='studysprint.v1';
+let D={entries:[],goal:10,exam:'',badges:[]},achInit=false,editId=null,delId=null,allTime=true,clrAsk=false;
+const p2=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),TD=()=>ymd(new Date());
+const dn=s=>{const[a,b,c]=s.split('-').map(Number);return Date.UTC(a,b-1,c)/864e5};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function vd(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return'Choose a valid date.';const[y,m,d]=s.split('-').map(Number),t=new Date(Date.UTC(y,m-1,d));if(t.getUTCFullYear()!=y||t.getUTCMonth()!=m-1||t.getUTCDate()!=d)return'That date does not exist.';if(y<2000)return'Date is too far in the past.';if(s>TD())return'Date cannot be in the future.';return''}
+const okE=e=>e&&typeof e.subject=='string'&&e.subject&&Number.isFinite(e.minutes)&&e.minutes>0&&e.confidence>=1&&e.confidence<=5&&typeof e.date=='string'&&!vd(e.date);
+try{const r=JSON.parse(localStorage.getItem(K)||'null');if(r&&Array.isArray(r.entries))D={entries:r.entries.filter(okE),goal:+r.goal>0?+r.goal:10,exam:r.exam||'',badges:Array.isArray(r.badges)?r.badges.filter(x=>typeof x=='string').slice(0,30):[]}}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){toast('Could not save: browser storage is blocked.')}}
+let tt;function toast(m,lbl,fn){const t=$('toast');t.textContent=m+' ';if(lbl){const b=document.createElement('button');b.textContent=lbl;b.className='s';b.style.cssText='min-height:30px;padding:2px 10px;margin-left:8px';b.onclick=()=>{fn();t.style.display='none'};t.appendChild(b)}t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',lbl?6000:2800)}
+const age=e=>dn(TD())-dn(e.date),wk=()=>D.entries.filter(e=>{const a=age(e);return a>=0&&a<=6}),sum=a=>a.reduce((x,e)=>x+e.minutes,0);
+const H=m=>String(Math.round(m/6)/10),F=m=>m<60?m+' min':H(m)+' h';
+function subj(){const M={};[...D.entries].sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id).forEach(e=>{const k=e.subject.toLowerCase(),s=M[k]||(M[k]={name:e.subject,min:0,wk:0,cs:0,n:0,mn:5});s.min+=e.minutes;if(age(e)<=6&&age(e)>=0)s.wk+=e.minutes;s.cs+=e.confidence;s.n++;s.mn=Math.min(s.mn,e.confidence);s.last=e.date;s.lc=e.confidence});return Object.values(M).map(s=>({...s,avg:s.cs/s.n}))}
+function streak(){const ds=new Set(D.entries.map(e=>e.date));let n=0,d=new Date();if(!ds.has(ymd(d)))d.setDate(d.getDate()-1);while(ds.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
+function renderAlerts(){const A=[],S=subj();
+S.forEach(s=>{const d=dn(TD())-dn(s.last);if(d>=3)A.push(['warn',`You haven’t studied ${s.name} for ${d} days. Time to revise it!`,'Log '+s.name,s.name])});
+const left=D.goal-sum(wk())/60;if(left>0.04){const x=H(left*60);A.push(['warn',`You’re ${x} ${x==1?'hour':'hours'} short of this week’s target.`,'Start focus timer','__t'])}else A.push(['ok','🎉 You’ve reached this week’s target. Great work!']);
+S.forEach(s=>{if(s.lc<=2)A.push(['',`Your latest ${s.name} confidence is ${s.lc}/5. Try a short revision session.`,'Revise now',s.name])});
+if(!D.entries.some(e=>e.date==TD()))A.push(['','No study logged today yet. Even 20 minutes counts!','Log a session','__f']);
+$('al').innerHTML=A.map(a=>`<div class="al ${a[0]}"><span>${esc(a[1])}</span>${a[2]?`<button class="s" data-s="${esc(a[3])}">${esc(a[2])}</button>`:''}</div>`).join('')}
+$('al').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const v=b.dataset.s;if(v=='__t')$('tm').scrollIntoView({behavior:'smooth',block:'center'});else quick(v=='__f'?'':v)};
+function quick(sub){if(editId)resetForm();if(sub)$('dSub').value=sub;$('form').scrollIntoView({behavior:'smooth'});setTimeout(()=>$(sub?'dMin':'dSub').focus(),350)}
+function renderDash(){const S=subj(),w=sum(wk());$('sH').textContent=H(w);$('sN').textContent=D.entries.length;$('sA').textContent=D.entries.length?'Avg '+F(Math.round(sum(D.entries)/D.entries.length))+' per session':'No sessions yet';$('sS').textContent=streak();
+const wkS=[...S].sort((a,b)=>a.avg-b.avg||a.min-b.min)[0];$('sW').textContent=wkS?wkS.name:'–';$('sWd').textContent=wkS?`Avg confidence ${Math.round(wkS.avg*10)/10}/5 · lowest rating ${wkS.mn}/5`:'Log a session to see this';
+const pct=D.goal>0?w/60/D.goal*100:0;$('pf').style.width=Math.min(100,pct)+'%';$('pbar').setAttribute('aria-valuenow',Math.round(pct));$('pt').textContent=`${H(w)} of ${D.goal} hours this week (${Math.round(pct)}%)${pct>=100?' 🎉 Goal reached!':''}`;$('pt').className=pct>=100?'mu pop':'mu';$('gIn').value=D.goal;
+const L=S.map(s=>[s.name,allTime?s.min:s.wk]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),mx=L[0]?L[0][1]:1;
+$('ch').innerHTML=L.length?L.map(([n,m])=>`<div class="br"><span>${esc(n)}</span><div class="bt"><div class="bf" style="width:${m/mx*100}%"></div></div><b>${F(m)}</b></div>`).join(''):'<p class="mu">No study time to show yet.</p>';
+const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=ymd(d);days.push([d.toLocaleDateString(undefined,{weekday:'short'}),sum(D.entries.filter(e=>e.date==k))])}
+const dm=Math.max(30,...days.map(x=>x[1]));$('dc').innerHTML=days.map(([l,v])=>`<div class="col"><span>${v||''}</span><div class="cb" style="height:${v/dm*100}px"></div><span>${l}</span></div>`).join('');
+$('sl').innerHTML=S.map(s=>`<option value="${esc(s.name)}">`).join('');const cur=$('fSub').value||'all';$('fSub').innerHTML='<option value="all">All subjects</option>'+S.map(s=>`<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');$('fSub').value=S.some(s=>s.name==cur)?cur:'all';
+if(D.exam){const n=dn(D.exam)-dn(TD());$('exT').textContent=n>0?n+' days to go':n==0?'Exam is today!':'Exam date passed'}else $('exT').textContent='Set your exam date';$('exIn').value=D.exam}
+function renderList(){const s=$('fSub').value,f=$('fFrom').value,t=$('fTo').value,q=$('fQ').value.trim().toLowerCase();
+let L=[...D.entries].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);const tot=L.length;
+if(f&&t&&f>t){$('fc').textContent='“From” date is after “To” date.';$('list').innerHTML='';return}
+L=L.filter(e=>(s=='all'||e.subject==s)&&(!f||e.date>=f)&&(!t||e.date<=t)&&(!q||(e.subject+' '+(e.topic||'')).toLowerCase().includes(q)));
+const so=$('fSort').value;if(so=='old')L.reverse();else if(so=='min')L.sort((a,b)=>b.minutes-a.minutes);else if(so=='conf')L.sort((a,b)=>a.confidence-b.confidence||b.date.localeCompare(a.date));
+$('fc').textContent=`Showing ${L.length} of ${tot} sessions`;
+$('list').innerHTML=L.length?L.map(e=>`<div class="it"><div><b>${esc(e.subject)}</b> <span class="st" title="Confidence ${e.confidence}/5">${'★'.repeat(e.confidence)}${'☆'.repeat(5-e.confidence)}</span><div class="mu">${e.date} · ${F(e.minutes)}${e.topic?' · '+esc(e.topic):''}</div></div><div class="ac">${delId==e.id?`<span class="mu" style="align-self:center">Delete?</span><button class="s d" data-y="${e.id}">Yes</button><button class="s" data-n="1">No</button>`:`<button class="s" data-e="${e.id}">Edit</button><button class="s d" data-d="${e.id}">Delete</button>`}</div></div>`).join(''):`<p class="mu">${tot?'No sessions match your filters.':'No sessions yet. Add one above or load sample data.'}</p>`}
+function coach(){const S=subj(),w=sum(wk()),T=[];if(!D.entries.length){$('co').innerHTML='<p class="mu" style="margin:0">Add a few sessions and I’ll suggest what to study next.</p>';return}
+const weak=[...S].sort((a,b)=>a.avg-b.avg)[0],idle=[...S].sort((a,b)=>dn(a.last)-dn(b.last))[0],id=dn(TD())-dn(idle.last),left=D.goal*60-w;
+T.push(`Weakest subject: ${weak.name} (avg confidence ${Math.round(weak.avg*10)/10}/5). Try a 25-minute focus session on it today.`);
+if(id>=2)T.push(`${idle.name} has been quiet for ${id} days. A quick 15-minute review keeps it fresh.`);
+if(left>0)T.push(`You need ${F(left)} more for your weekly goal, about ${F(Math.ceil(left/3))} a day for the next 3 days.`);else T.push('Weekly goal reached. Use extra time for your weakest subject.');
+if(streak()>=3)T.push(`🔥 ${streak()}-day streak. Log something today to keep it going!`);
+$('co').innerHTML=T.map(t=>`<div class="tip">💡 ${esc(t)}</div>`).join('')}
+function renderSubs(){const S=subj().map(s=>{const idle=dn(TD())-dn(s.last);return{...s,idle,pr:(5-s.avg)*2+Math.min(idle,10)}}).sort((a,b)=>b.pr-a.pr);
+$('so').innerHTML=S.length?S.map(s=>`<div class="sc"><b>${esc(s.name)}</b><span class="tag">${s.avg<3||s.idle>=3?'Needs revision':'On track'}</span><div class="bar" title="Average confidence"><div style="width:${s.avg/5*100}%"></div></div><div class="mu">${Math.round(s.avg*10)/10}/5 confidence · ${F(s.min)} total · ${s.idle==0?'studied today':s.idle+(s.idle==1?' day':' days')+' ago'}</div><button class="s chip" data-s="${esc(s.name)}" style="margin-top:6px">Study now</button></div>`).join(''):'<p class="mu">Subjects appear here after you log sessions.</p>'}
+$('so').onclick=ev=>{const b=ev.target.closest('button');if(b)quick(b.dataset.s)};
+function renderHM(){let h='';for(let i=27;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=ymd(d),m=sum(D.entries.filter(e=>e.date==k)),p=m==0?0:m<30?25:m<60?50:m<120?75:100;h+=`<div class="hc" title="${k}: ${m} min" style="background:${p?`color-mix(in srgb,var(--ac) ${p}%,transparent)`:'transparent'}"></div>`}$('hm').innerHTML=h}
+function ach(){const S=subj(),tm=sum(D.entries),d7=new Set(wk().map(e=>e.date)).size,st=streak(),L=[['first','🌱 First session',D.entries.length>=1],['s3','🔥 3-day streak',st>=3],['s7','⚡ 7-day streak',st>=7],['h5','⏳ 5 hours logged',tm>=300],['h20','🏆 20 hours logged',tm>=1200],['sub4','🧩 4 subjects studied',S.length>=4],['goal','🎯 Weekly goal reached',D.entries.length>0&&sum(wk())/60>=D.goal],['c4','💪 Avg confidence 4+',D.entries.length>=5&&D.entries.reduce((a,e)=>a+e.confidence,0)/D.entries.length>=4],['d5','📅 5 active days this week',d7>=5]];
+const nu=L.filter(b=>b[2]&&!D.badges.includes(b[0]));if(nu.length){D.badges=[...new Set([...D.badges,...L.filter(b=>b[2]).map(b=>b[0])])];save();if(achInit)toast('🏅 Badge unlocked: '+nu[0][1].replace(/^\S+\s/,''))}achInit=true;
+$('ac').innerHTML=L.map(b=>`<span class="bdg ${D.badges.includes(b[0])?'':'off'}">${b[1]}</span>`).join('')}
+function logQuick(sub,m,c){sub=sub.trim().replace(/\s+/g,' ').slice(0,40);if(!sub)return;const ex=D.entries.find(e=>e.subject.toLowerCase()==sub.toLowerCase());D.entries.push({id:Date.now()*1000+Math.floor(Math.random()*1000),date:TD(),subject:ex?ex.subject:sub[0].toUpperCase()+sub.slice(1),minutes:m,confidence:c,topic:'Focus session'});save();all();toast('Logged '+m+' min of '+sub)}
+function hl(){document.querySelectorAll('#cfC .chip').forEach(b=>b.classList.toggle('on',b.dataset.c==$('dConf').value))}
+function all(){renderAlerts();renderDash();renderList();coach();renderSubs();renderHM();ach();hl();$('wel').style.display=D.entries.length?'none':'';
+$('subC').innerHTML=[...new Set([...subj().map(s=>s.name),'Maths','Science','English','Hindi','Social Science','Computer Science'])].slice(0,6).map(n=>`<button type="button" class="s chip" data-v="${esc(n)}">${esc(n)}</button>`).join('');$('clr').textContent=clrAsk?'Tap again to confirm':'Clear all data'}
+$('list').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const g=k=>b.dataset[k];
+if(g('e')){const e=D.entries.find(x=>x.id==g('e'));editId=e.id;$('dDate').value=e.date;$('dSub').value=e.subject;$('dMin').value=e.minutes;$('dConf').value=e.confidence;$('dTop').value=e.topic||'';$('sv').textContent='Save changes';$('cn').style.display='';$('fT').textContent='✏️ Edit study session';$('form').scrollIntoView({behavior:'smooth'})}
+else if(g('d')){delId=+g('d')}else if(g('n')){delId=null}
+else if(g('y')){const rm=D.entries.find(x=>x.id==g('y'));D.entries=D.entries.filter(x=>x.id!=g('y'));delId=null;if(editId==+g('y'))resetForm();save();toast('Session deleted.','Undo',()=>{D.entries.push(rm);save();all()})}
+all()};
+function resetForm(){editId=null;$('form').reset();hl();$('dDate').value=TD();$('sv').textContent='Add session';$('cn').style.display='none';$('fT').textContent='➕ Add study session';['eDate','eSub','eMin','eConf'].forEach(i=>$(i).textContent='')}
+$('cn').onclick=resetForm;
+$('form').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;if(b.dataset.v!==undefined)$('dSub').value=b.dataset.v;if(b.dataset.m)$('dMin').value=b.dataset.m;if(b.dataset.c)$('dConf').value=b.dataset.c;hl()});$('dConf').onchange=hl;
+$('gC').onclick=ev=>{const b=ev.target.closest('.chip');if(!b)return;D.goal=+b.dataset.g;$('eG').textContent='';save();all();toast('Goal set to '+D.goal+' hours')};
+$('fab').onclick=()=>quick('');$('wA').onclick=()=>quick('');$('wS').onclick=()=>$('smp').click();
+$('csv').onclick=()=>{if(!D.entries.length)return toast('Nothing to export yet');const q=v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"',rows=[['Date','Subject','Minutes','Confidence','Topic'],...[...D.entries].sort((a,b)=>a.date.localeCompare(b.date)).map(e=>[e.date,e.subject,e.minutes,e.confidence,e.topic||''])];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='studysprint.csv';a.click();toast('CSV downloaded')};
+$('form').onsubmit=ev=>{ev.preventDefault();const date=$('dDate').value,sub=$('dSub').value.trim().replace(/\s+/g,' '),ms=$('dMin').value.trim(),m=Number(ms),c=+$('dConf').value,top=$('dTop').value.trim().slice(0,80);
+const E={eDate:vd(date),eSub:!sub?'Enter a subject.':sub.length>40?'Subject is too long (max 40).':'',eMin:ms===''?'Enter minutes studied.':!Number.isFinite(m)||m<=0?'Minutes must be a positive number.':!Number.isInteger(m)?'Use whole minutes (e.g. 45).':m>1440?'A day has only 1440 minutes.':'',eConf:!(c>=1&&c<=5)?'Pick a confidence from 1 to 5.':''};
+let bad=false;for(const k in E){$(k).textContent=E[k];if(E[k])bad=true}if(bad)return;
+const ex=D.entries.find(e=>e.subject.toLowerCase()==sub.toLowerCase()),name=ex?ex.subject:sub[0].toUpperCase()+sub.slice(1);
+if(editId){const e=D.entries.find(x=>x.id==editId);Object.assign(e,{date,subject:name,minutes:m,confidence:c,topic:top})}else D.entries.push({id:Date.now()*1000+Math.floor(Math.random()*1000),date,subject:name,minutes:m,confidence:c,topic:top});
+const was=editId;save();resetForm();all();toast(was?'Changes saved':'Session added')};
+$('gf').onsubmit=ev=>{ev.preventDefault();const g=Number($('gIn').value);if($('gIn').value.trim()===''||!Number.isFinite(g)||g<=0||g>168){$('eG').textContent='Enter hours between 0.5 and 168.';return}$('eG').textContent='';D.goal=g;save();all();toast('Goal updated')};
+['fSub','fFrom','fTo','fSort'].forEach(i=>$(i).onchange=renderList);$('fQ').oninput=renderList;
+$('fx').onclick=()=>{$('fSub').value='all';$('fSort').value='new';$('fFrom').value=$('fTo').value=$('fQ').value='';renderList()};
+$('exIn').onchange=()=>{D.exam=$('exIn').value;save();renderDash()};
+$('tAll').onclick=()=>{allTime=true;$('tAll').className='on';$('t7').className='s';renderDash()};$('t7').onclick=()=>{allTime=false;$('t7').className='on';$('tAll').className='s';renderDash()};
+$('smp').onclick=()=>{const off=n=>{const d=new Date();d.setDate(d.getDate()-n);return ymd(d)};[[0,'Maths',45,3,'Algebra'],[1,'English',30,4,'Essay writing'],[1,'Maths',60,4,'Quadratics'],[2,'Hindi',25,3,'Grammar'],[2,'Computer Science',50,5,'Python loops'],[3,'English',40,3,'Comprehension'],[4,'Science',35,2,'Electricity'],[5,'Maths',55,3,'Trigonometry'],[6,'Social Science',30,2,'Civics']].forEach(([o,s,m,c,t],i)=>D.entries.push({id:Date.now()*1000+i,date:off(o),subject:s,minutes:m,confidence:c,topic:t}));save();all();toast('Sample data added')};
+$('clr').onclick=()=>{if(!clrAsk){clrAsk=true;all();setTimeout(()=>{clrAsk=false;all()},4000);return}clrAsk=false;D.entries=[];D.badges=[];save();resetForm();all();toast('All data cleared')};
+let left=1500,TL=1500,iv=null,lastM=25;const tmr=()=>$('tm').textContent=p2(Math.floor(left/60))+':'+p2(left%60);
+function setLen(sec){clearInterval(iv);iv=null;left=TL=sec;tmr();$('tS').textContent='Start';document.querySelectorAll('#tL .chip').forEach(b=>b.classList.toggle('on',+b.dataset.l*60==sec))}
+$('tL').onclick=ev=>{const b=ev.target.closest('.chip');if(b)setLen(+b.dataset.l*60)};
+function done(){lastM=TL/60;const sub=$('tSub').value.trim();toast('🎉 '+lastM+' minutes done!');if(sub&&sub.length<=40)$('tN').innerHTML='Great focus! Confidence in <b>'+esc(sub)+'</b>? '+[1,2,3,4,5].map(c=>`<button type="button" class="s chip" data-lc="${c}">${c} ★</button>`).join('');else{$('dMin').value=lastM;$('tN').textContent='Focus session complete! Pick a subject and tap Add session.';$('form').scrollIntoView({behavior:'smooth'})}}
+$('tS').onclick=()=>{if(iv){clearInterval(iv);iv=null;$('tS').textContent='Resume';return}$('tS').textContent='Pause';iv=setInterval(()=>{left--;tmr();if(left<=0){clearInterval(iv);iv=null;left=TL;tmr();$('tS').textContent='Start';done()}},1000)};
+$('tR').onclick=()=>setLen(TL);
+$('tN').onclick=ev=>{const b=ev.target.closest('[data-lc]');if(!b)return;logQuick($('tSub').value,lastM,+b.dataset.lc);$('tN').textContent='Logged! Start another round?'};
+$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'studysprint',v:1,...D},null,1)],{type:'application/json'}));a.download='studysprint-backup.json';a.click();toast('Backup downloaded')};
+$('rb').onclick=()=>$('rs').click();
+$('rs').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>2e6){toast('File is too large');return}const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||!Array.isArray(j.entries))throw 0;const ids=new Set(D.entries.map(x=>x.id));let n=0;j.entries.filter(okE).forEach((x,i)=>{const id=Number.isFinite(x.id)?x.id:Date.now()*1000+i;if(!ids.has(id)){D.entries.push({id,date:x.date,subject:String(x.subject).slice(0,40),minutes:x.minutes,confidence:x.confidence,topic:String(x.topic||'').slice(0,80)});ids.add(id);n++}});if(+j.goal>0&&+j.goal<=168)D.goal=+j.goal;save();all();toast(n+' sessions restored')}catch(x){toast('That file is not a valid StudySprint backup.')}e.target.value=''};r.readAsText(f)};
+document.addEventListener('keydown',ev=>{if(ev.ctrlKey||ev.metaKey||ev.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName))return;if(ev.key=='n'||ev.key=='N'){ev.preventDefault();quick('')}else if(ev.key=='/'){ev.preventDefault();$('fQ').focus();$('fQ').scrollIntoView({behavior:'smooth',block:'center'})}});
+const thb=()=>document.querySelectorAll('#th button').forEach(b=>b.classList.toggle('on',b.dataset.t==document.documentElement.dataset.theme));thb();
+$('th').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;document.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('studysprint.theme',b.dataset.t)}catch(e){}thb()};
+$('dDate').max=TD();$('fFrom').max=$('fTo').max=TD();resetForm();all();
+</script></body></html>
